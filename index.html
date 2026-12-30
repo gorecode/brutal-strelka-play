@@ -5,32 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Стрелка • Стадион за школой</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-BMzFA6W-.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-DBqJcXVp.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-3CfP39N9.css">
+  <script type="module" crossorigin src="./assets/index-Bso9dYPj.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-Bt3l_i40.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Cn0fjpnz.css">
 </head>
 <body>
   <canvas aria-label="Школьный стадион"></canvas>
   <div id="lens"></div><div id="hurt"></div>
   <main id="menu">
+    <label id="music">
+      <input type="checkbox" checked aria-label="Музыка">
+      <kbd>M</kbd><i class="bars"></i><strong>МУЗЫКА ВКЛ</strong>
+    </label>
     <article>
       <header>СТАДИОН <b>///</b> ШКОЛА № 17</header>
       <h1>СТРЕЛКА</h1>
       <h2>Один на один. Как договаривались.</h2>
       <div id="keys">
-        <p><kbd>W A S D</kbd> Двигайся <span>•</span> мышь — обзор</p>
-        <p><kbd>ЛКМ</kbd> Левый прямой <span>+</span> <kbd>ПКМ</kbd> Правый</p>
+        <p><kbd>W A S D</kbd> Движение <span>•</span> мышь — обзор</p>
+        <p><kbd>ЛКМ</kbd> Джеб <span>+</span> <kbd>ПКМ</kbd> Правый прямой</p>
+        <p><kbd>Z</kbd> Хук <span>→</span> <kbd>X</kbd> Апперкот</p>
+        <p><kbd>C</kbd> Молот <span>→</span> <kbd>V</kbd> Добить в упор</p>
         <p><kbd>SHIFT</kbd> Блок <span>•</span> перед ударом — парирование</p>
         <p><kbd>ПРОБЕЛ</kbd> Уклон <span>→</span> контрудар</p>
         <p><kbd>E</kbd> Взять <kbd>Q</kbd> Бросить <kbd>F</kbd> Снять щит</p>
       </div>
-      <button disabled type="button">ЗАГРУЗКА…</button>
+      <div id="actions">
+        <button id="fight" disabled type="button">ЗАГРУЗКА…</button>
+        <button id="practice" disabled type="button">СПАРРИНГ [Т]</button>
+      </div>
       <footer id="record"></footer>
     </article>
   </main>
   <section id="hud" hidden>
-    <div id="wave">ВОЛНА <strong>01</strong></div>
+    <div id="wave"><span>ВОЛНА</span> <strong>01</strong></div>
+    <div id="training"></div>
     <div id="score"></div>
+    <output id="music-status"></output>
     <div id="health"><b>+</b> <strong>100</strong><i></i></div>
     <div id="reticle"></div>
     <div id="gear"></div>
