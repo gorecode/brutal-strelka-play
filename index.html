@@ -3,50 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Стрелка • Стадион за школой</title>
-  <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-Bso9dYPj.js"></script>
+  <meta name="theme-color" content="#090e16">
+  <meta name="description" content="Стрелка — аркадный бокс от первого лица. Ночной стадион, 17 соперников и одна договорённость, которую никто не соблюдает. Демо для ПК.">
+  <title>Стрелка — демо • Школа № 17</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23f53322' d='M9 3h54L54 61H0z'/%3E%3Cpath fill='white' d='M25 14h25l-2 10H30l-4 16h18l-3 10H16l-3-6 6-24z'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DZMz-YnJ.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-Bt3l_i40.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Cn0fjpnz.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Cc7o1P6k.css">
 </head>
 <body>
   <canvas aria-label="Школьный стадион"></canvas>
   <div id="lens"></div><div id="hurt"></div>
-  <main id="menu">
-    <label id="music">
-      <input type="checkbox" checked aria-label="Музыка">
-      <kbd>M</kbd><i class="bars"></i><strong>МУЗЫКА ВКЛ</strong>
-    </label>
+  <main id="menu" data-scene="start">
     <article>
-      <header>СТАДИОН <b>///</b> ШКОЛА № 17</header>
+      <header><span>ШКОЛА № 17</span><b>///</b> НОЧНОЙ СТАДИОН</header>
       <h1>СТРЕЛКА</h1>
       <h2>Один на один. Как договаривались.</h2>
-      <div id="keys">
-        <p><kbd>W A S D</kbd> Движение <span>•</span> мышь — обзор</p>
-        <p><kbd>ЛКМ</kbd> Джеб <span>+</span> <kbd>ПКМ</kbd> Правый прямой</p>
-        <p><kbd>Z</kbd> Хук <span>→</span> <kbd>X</kbd> Апперкот</p>
-        <p><kbd>C</kbd> Молот <span>→</span> <kbd>V</kbd> Добить в упор</p>
-        <p><kbd>SHIFT</kbd> Блок <span>•</span> перед ударом — парирование</p>
-        <p><kbd>ПРОБЕЛ</kbd> Уклон <span>→</span> контрудар</p>
-        <p><kbd>E</kbd> Взять <kbd>Q</kbd> Бросить <kbd>F</kbd> Снять щит</p>
-      </div>
+      <section id="intro">
+        <p>6 раундов <em>///</em> 17 соперников</p>
+        <div id="basic"><kbd>WASD</kbd> Движение <i></i> Мышь — обзор и удары</div>
+      </section>
+      <section id="summary" hidden aria-label="Результат"></section>
       <div id="actions">
-        <button id="fight" disabled type="button">ЗАГРУЗКА…</button>
-        <button id="practice" disabled type="button">СПАРРИНГ [Т]</button>
+        <button id="demo" class="primary" disabled type="button">ЗАГРУЗКА…</button>
+        <div id="others">
+          <button id="fight" disabled type="button">БЕСКОНЕЧНЫЕ ВОЛНЫ</button>
+          <button id="practice" disabled type="button">СПАРРИНГ <span>[T]</span></button>
+        </div>
+        <button id="return" hidden type="button">ГЛАВНОЕ МЕНЮ</button>
+        <button id="reload" hidden type="button">ПОВТОРИТЬ ЗАГРУЗКУ</button>
       </div>
       <footer id="record"></footer>
     </article>
+    <div id="utility">
+      <label id="music" title="Переключить музыку клавишей M">
+        <input type="checkbox" checked aria-label="Музыка">
+        <i class="bars"></i><strong>МУЗЫКА ВКЛ</strong>
+      </label>
+      <button id="options" type="button" aria-haspopup="dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>
+        УПРАВЛЕНИЕ
+      </button>
+      <button id="expand" type="button" aria-label="На весь экран" title="На весь экран">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+      </button>
+    </div>
+    <div id="edition"><strong>ДЕМО</strong> <span>ПК · Клавиатура и мышь</span><i></i> Жестокие сцены</div>
+    <div id="loadline" role="progressbar" aria-label="Загрузка арены"></div>
+    <output id="feedback"></output>
   </main>
+
+  <dialog id="settings" aria-labelledby="setting-title">
+    <div class="topline"><h3 id="setting-title">Управление</h3><button type="button" id="close" autofocus>НАЗАД <span>Esc</span></button></div>
+    <div id="config">
+      <div id="keys">
+        <p><kbd>W A S D</kbd> Движение <span>•</span> мышь — обзор</p>
+        <p><kbd>ЛКМ</kbd> Джеб <span>+</span> <kbd>ПКМ</kbd> Прямой</p>
+        <p><kbd>Z</kbd> Хук <span>→</span> <kbd>X</kbd> Апперкот</p>
+        <p><kbd>C</kbd> Молот <span>→</span> <kbd>V</kbd> Добить в упор</p>
+        <p><kbd>SHIFT</kbd> Блок <span>•</span> на красном — парирование</p>
+        <p><kbd>ПРОБЕЛ</kbd> Уклон <span>→</span> контрудар</p>
+        <p><kbd>E</kbd> Взять <kbd>Q</kbd> Бросить <kbd>F</kbd> Снять щит</p>
+        <p><kbd>P</kbd> Пауза <kbd>M</kbd> Музыка</p>
+        <p><kbd>1–6</kbd> Соперник <kbd>G</kbd> Оружие в спарринге</p>
+      </div>
+      <div id="controls">
+        <label>Графика<select id="quality"><option value="auto">Авто</option><option value="high">Качество</option><option value="low">Скорость</option></select></label>
+        <label>Чувствительность <output id="mouseValue"></output><input type="range" min="25" max="200" step="5" id="mouse"></label>
+        <label>Общая громкость <output id="level"></output><input type="range" min="0" max="100" step="5" id="volume"></label>
+        <label>Тряска камеры <input type="checkbox" id="motion"></label>
+        <label>Подсказки в демо <input type="checkbox" id="tips"></label>
+        <small id="saveState"></small>
+      </div>
+    </div>
+  </dialog>
   <section id="hud" hidden>
     <div id="wave"><span>ВОЛНА</span> <strong>01</strong></div>
+    <div id="progress"><div id="pips"></div><b id="stage"></b></div>
     <div id="training"></div>
     <div id="score"></div>
+    <div id="boss" hidden>КАБАНОВ <i></i></div>
     <output id="music-status"></output>
     <div id="health"><b>+</b> <strong>100</strong><i></i></div>
     <div id="reticle"></div>
     <div id="gear"></div>
     <div id="between"></div>
     <div id="warning"></div>
+    <div id="track" hidden></div>
     <aside></aside>
   </section>
 </body>
